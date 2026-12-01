@@ -1,0 +1,421 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Barrage Construction Process - 3D Visualization</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Three.js Library -->
+    <script type="importmap">
+    {
+        "imports": {
+            "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+            "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+        }
+    }
+    </script>
+</head>
+
+<body>
+
+<main class="app-shell">
+
+    <!-- HEADER -->
+    <header class="topbar">
+        <div>
+            <div class="eyebrow">
+                HYDRAULIC STRUCTURES | 3D LEARNING LAB
+            </div>
+
+            <h1>Barrage Construction Process</h1>
+
+            <p class="subtitle">
+                Interactive 3D Visualization - Sukkur Barrage Inspired Model
+            </p>
+        </div>
+
+        <div class="top-tag">
+            INTERACTIVE MODEL
+        </div>
+    </header>
+
+
+    <!-- MAIN WORKSPACE -->
+    <section class="workspace">
+
+        <!-- 3D MODEL SECTION -->
+        <section class="visual-panel">
+
+            <!-- CONSTRUCTION STAGE INFORMATION -->
+            <div class="stage-card">
+
+                <div class="stage-number" id="stageNumber">
+                    STAGE 01 / 11
+                </div>
+
+                <h2 id="stageTitle">
+                    Natural River Valley / Site Selection
+                </h2>
+
+                <p id="stageDescription">
+                    The river reach is studied to identify a suitable
+                    location for the barrage.
+                </p>
+
+                <div class="stage-meta">
+
+                    <span>
+                        <b>WHAT:</b>
+                        <span id="stageWhat">
+                            Site and river reach
+                        </span>
+                    </span>
+
+                    <span>
+                        <b>WHY:</b>
+                        <span id="stageWhy">
+                            Suitable foundation and river alignment
+                        </span>
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <!-- THREE.JS MODEL WILL APPEAR HERE -->
+            <div id="sceneContainer">
+
+                <div class="scene-hint">
+                    Drag to Rotate | Scroll to Zoom | Right Drag to Pan
+                </div>
+
+                <div class="loading" id="loading">
+                    Loading 3D Barrage Model...
+                </div>
+
+            </div>
+
+
+            <!-- MODEL LEGEND -->
+            <div class="scene-footer">
+
+                <span>
+                    <i class="legend concrete"></i>
+                    Concrete
+                </span>
+
+                <span>
+                    <i class="legend steel"></i>
+                    Steel Gates
+                </span>
+
+                <span>
+                    <i class="legend water"></i>
+                    Water Flow
+                </span>
+
+                <span id="viewStatus">
+                    Perspective View
+                </span>
+
+            </div>
+
+        </section>
+
+
+        <!-- RIGHT SIDE CONTROL PANEL -->
+        <aside class="control-panel">
+
+            <div class="panel-heading">
+                CONSTRUCTION CONTROLS
+            </div>
+
+            <div class="stage-progress">
+                <div id="progressBar"></div>
+            </div>
+
+            <div class="stage-count" id="stageCount">
+                1 of 11 stages
+            </div>
+
+
+            <button class="btn btn-primary" id="nextBtn">
+                Next Stage →
+            </button>
+
+            <button class="btn" id="prevBtn">
+                ← Previous Stage
+            </button>
+
+            <button class="btn" id="playBtn">
+                ▶ Play / Auto Advance
+            </button>
+
+            <button class="btn" id="resetBtn">
+                ↺ Reset Model
+            </button>
+
+            <button class="btn" id="labelsBtn">
+                ◉ Hide Labels
+            </button>
+
+            <button class="btn" id="sectionBtn">
+                Toggle Cross-Section
+            </button>
+
+            <button class="btn" id="fullBtn">
+                Fullscreen
+            </button>
+
+
+            <!-- INSTRUCTIONS -->
+            <div class="panel-note">
+
+                <b>Navigation Tips</b>
+
+                <p>
+                    Use your mouse or touchscreen to rotate,
+                    zoom and inspect the 3D barrage model.
+                </p>
+
+            </div>
+
+
+            <!-- BARRAGE INFORMATION -->
+            <div class="educational-card">
+
+                <div class="mini-heading">
+                    BARRAGE BASICS
+                </div>
+
+                <p>
+                    <b>Purpose:</b>
+                    A barrage uses adjustable gates to control
+                    river water level and divert water into canals.
+                </p>
+
+                <p>
+                    <b>Dam Difference:</b>
+                    A barrage generally regulates river water
+                    levels rather than storing a large reservoir.
+                </p>
+
+            </div>
+
+        </aside>
+
+    </section>
+
+
+    <!-- LOWER SECTION -->
+    <section class="lower-grid">
+
+
+        <!-- ENGINEERING CALCULATOR -->
+        <article class="info-card">
+
+            <div class="card-heading">
+                ENGINEERING CALCULATOR
+            </div>
+
+            <p class="muted">
+                Continuity Equation: Q = A × V
+            </p>
+
+
+            <div class="calc-inputs">
+
+                <label>
+                    Flow Width (m)
+
+                    <input
+                        type="number"
+                        id="widthInput"
+                        min="0"
+                        step="0.1"
+                        value="120"
+                    >
+                </label>
+
+
+                <label>
+                    Flow Depth (m)
+
+                    <input
+                        type="number"
+                        id="depthInput"
+                        min="0"
+                        step="0.1"
+                        value="3"
+                    >
+                </label>
+
+
+                <label>
+                    Mean Velocity (m/s)
+
+                    <input
+                        type="number"
+                        id="velocityInput"
+                        min="0"
+                        step="0.1"
+                        value="2"
+                    >
+                </label>
+
+            </div>
+
+
+            <button class="btn btn-calculate" id="calculateBtn">
+                Calculate Discharge
+            </button>
+
+
+            <!-- CALCULATION RESULTS -->
+            <div class="result-strip">
+
+                <div>
+                    <span class="result-label">
+                        FLOW AREA
+                    </span>
+
+                    <strong id="areaResult">
+                        360.00 m²
+                    </strong>
+                </div>
+
+
+                <div>
+                    <span class="result-label">
+                        DISCHARGE
+                    </span>
+
+                    <strong id="dischargeResult">
+                        720.00 m³/s
+                    </strong>
+                </div>
+
+
+                <div>
+                    <span class="result-label">
+                        RESULT
+                    </span>
+
+                    <strong id="statusResult">
+                        Calculated
+                    </strong>
+                </div>
+
+            </div>
+
+
+            <p class="formula-note" id="formulaNote">
+                A = Width × Depth
+                Q = Area × Velocity
+            </p>
+
+
+            <p class="disclaimer">
+                Educational estimate only. Actual barrage design
+                requires verified hydraulic, structural and
+                geotechnical investigations.
+            </p>
+
+        </article>
+
+
+
+        <!-- STRUCTURAL COMPONENTS -->
+        <article class="info-card">
+
+            <div class="card-heading">
+                KEY STRUCTURAL COMPONENTS
+            </div>
+
+
+            <div class="component-grid">
+
+                <div>
+                    <b>Piers</b>
+
+                    <span>
+                        Separate gate bays and support the structure.
+                    </span>
+                </div>
+
+
+                <div>
+                    <b>Gates</b>
+
+                    <span>
+                        Regulate the amount of water passing through.
+                    </span>
+                </div>
+
+
+                <div>
+                    <b>Weir Crest</b>
+
+                    <span>
+                        Forms the control level beneath the gates.
+                    </span>
+                </div>
+
+
+                <div>
+                    <b>Stilling Basin</b>
+
+                    <span>
+                        Helps dissipate excess water energy.
+                    </span>
+                </div>
+
+
+                <div>
+                    <b>Under-Sluices</b>
+
+                    <span>
+                        Help pass sediment-laden water.
+                    </span>
+                </div>
+
+
+                <div>
+                    <b>Guide Banks</b>
+
+                    <span>
+                        Guide river flow towards the barrage.
+                    </span>
+                </div>
+
+            </div>
+
+        </article>
+
+    </section>
+
+
+    <!-- FOOTER -->
+    <footer>
+
+        University Learning Model |
+
+        Interactive Hydraulic Structure Visualization |
+
+        Sukkur Barrage Inspired
+
+    </footer>
+
+</main>
+
+
+<!-- JAVASCRIPT / THREE.JS -->
+<script type="module" src="main.js"></script>
+
+</body>
+</html>
